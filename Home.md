@@ -112,4 +112,99 @@ The following code will print the methods and the c'tors:
 		}
 	}
 
-**note:** We get all the private and public methods and c'tor which were not inherited. 
+**note:** We get all the private and public methods and c'tors which were not inherited. 
+
+## Step 5 - Debug using breakpoints
+We can see what is a good place for a breakpoint by using `javap -c demo.secret.Class2` and tracking down the strings. 
+
+Using `jdb` as before, type:
+
+`
+stop in demo.secret.Class2.unlock
+`
+
+and then `run`.
+Once we hit the breakpoint, type `where` to get the stack:
+
+
+        [1] demo.secret.Class2.unlock (Class2.java:32)
+        [2] demo.secret.Class2.call (Class2.java:27)
+        [3] demo.secret.MainSecret$InnerClass.function1 (MainSecret.java:25)
+        [4] demo.secret.MainSecret.main (MainSecret.java:12)
+
+
+**suspicion**: the `call` function may be used for initialization.
+
+## Step 6 - Running the Program Using Reflection
+The rest of the code, goes to the `main` method. For simplicity, put all code in a giant `try-catch` block.
+For example, let's use reflection to create an instance of the main class and then invoke the method `go(void)` of this instance.
+Create an instance of the main class:
+
+			Class<?> MainSecretClass = cl.loadClass("demo.secret.MainSecret");
+			Object mainInstace = MainSecretClass.newInstance();
+
+Then we need to crate an object representing the method we wish to use:
+
+			Class[] voidClassArray = new Class<?>[0];
+			Method goMethod = MainSecretClass.getMethod("go", voidClassArray);
+
+Finally, invokation using `void` argument:
+
+			Object [] voidObjectArray = new Object[0];
+			goMethod.invoke(mainInstace, voidObjectArray);
+
+## Step 7 - Run the Unlock function
+commnet out the invokation of the `go`method.
+We need to create the instance and invoke the method. Create the instance using:
+
+			Class<?> class2 = cl.loadClass("demo.secret.Class2");
+			Object class2Inst2 = class2.newInstance();
+
+But then, we get an exception:
+
+`Class Demo.reflection.MainClass can not access a member of class demo.secret.Class2 with modifiers "private"`
+
+This is because the default c'tor is a private method. The class might be a singleton. 
+
+So we need to invoke the constructor directly after changing accecibility. Then invoke the unlock method:
+
+			Class<?> class2 = cl.loadClass("demo.secret.Class2");
+			Constructor<?> constructor =  class2.getDeclaredConstructor(voidClassArray);
+			//Unaccessible c'tor? probably a singleton
+			constructor.setAccessible(true);	
+			Object class2Inst = constructor.newInstance();			
+			Method unloackMethod = class2.getMethod("unlock", voidClassArray);
+			unloackMethod.invoke(class2Inst, voidObjectArray);
+
+
+We get `Error - uninit class`. OK, that progress....
+
+##Step 8 - Init using Call
+commnet out the invokation of the `unlock` method.
+Now we can init using the `call` method:
+
+			Class<?>[] oneStringArray = new Class<?>[1];
+			oneStringArray[0]=String.class;
+			Object[] oneStringInput = new Object[1];
+			oneStringInput[0] = new String("abc");
+			Method callMethod = class2.getMethod("call",oneStringArray);
+			callMethod.invoke(class2Inst, oneStringInput);
+
+We get:
+
+`Error - password incorrect`
+
+## Step 9 - Enumerate Fields and Creating Hash
+Enumrate using a new method:
+
+	public static void enumerateFields(Class c) {
+		System.out.println("Fields for:  " + c.getName());
+		for (Field m : c.getDeclaredFields()) {
+			System.out.print(m.getName());
+			System.out.print(" " + m.getType());
+			
+			System.out.print("\n");
+		}
+	}
+
+Then add it to the `for` loop and the top of the `main`

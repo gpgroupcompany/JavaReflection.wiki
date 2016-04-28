@@ -54,11 +54,28 @@ We need to traverse the JAR archive and get all the .class files
 Now we can run it in the `main` method:
 
     	public static void main(String[] args) throws Exception {
-		enumerateClasses("files/secret.jar");
+	        enumerateClasses("files/secret.jar");
         }
 **Note**: We will not concentrate on proper exception handling. Just add `throws Exception` when needed.
-Next, we wish to enumerate all the methods, c'tors and fileds of the classes.
+Next, we wish to enumerate all the methods, c'tors and fields of the classes.
 
 ## Step 3: ClassLoader
 
 To get a class loader of the above JAR, create the following method:
+
+	public static ClassLoader getClassLoader(String path) throws Exception {
+		URL[] urls = { new URL("jar:file:" + path + "!/") };
+		URLClassLoader cl = URLClassLoader.newInstance(urls);
+		return cl;
+	}
+
+Add 
+
+        ClassLoader cl = getClassLoader("files/secret.jar");
+
+To the `main` method.
+
+
+## Step 4 - Enumerate Methods and C'tors.
+
+

@@ -37,7 +37,8 @@ Create `files` folder and place `secret.jar` in the folder.
 We need to traverse the JAR archive and get all the .class files
 
     
-	public static void enumerateClasses(String path) throws Exception{
+	public static List<String> enumerateClasses(String path) throws Exception{
+		List<String> names = new ArrayList<String>();
 		JarFile jarFile = new JarFile(path);
 		Enumeration<JarEntry> entries = jarFile.entries();
 		while(entries.hasMoreElements()) {
@@ -46,15 +47,17 @@ We need to traverse the JAR archive and get all the .class files
 				String className = entry.getName().substring(0,entry.getName().length()-6);
 			    className = className.replace('/', '.');
 			    System.out.println(className);
+			    names.add(className);
 			}
 		}
 		jarFile.close();
+		return names;
 	}
     
 Now we can run it in the `main` method:
 
     	public static void main(String[] args) throws Exception {
-	        enumerateClasses("files/secret.jar");
+	        List<String> names = enumerateClasses("files/secret.jar");
         }
 **Note**: We will not concentrate on proper exception handling. Just add `throws Exception` when needed.
 Next, we wish to enumerate all the methods, c'tors and fields of the classes.
@@ -77,5 +80,36 @@ To the `main` method.
 
 
 ## Step 4 - Enumerate Methods and C'tors.
+Now, using the class loader we can enumerate class properties, we wish to create two more methods and add the following lines to the `main` method:
 
+		for (String name: names) {
+			Class c = cl.loadClass(name);
+			enumerateMethods(c);
+			enumerateCtors(c);
+		}
+**note:** `c` is an object for class `class`. Got it?
 
+The following code will print the methods and the c'tors:
+
+	public static void enumerateMethods(Class c) {
+		System.out.println("Methods for:  " + c.getName());
+		for (Method m : c.getDeclaredMethods()) {
+			System.out.print(m.getName());
+			for (Class c1 : m.getParameterTypes()) {
+				System.out.print(" " + c1.getName() + " ");
+			}
+			System.out.print("\n");
+		}
+	}
+	public static void enumerateCtors(Class c) {
+		System.out.println("C'tors for:  " + c.getName());
+		for (Constructor<?> m : c.getDeclaredConstructors()) {
+			System.out.print(m.getName());
+			for (Class c1 : m.getParameterTypes()) {
+				System.out.print(" " + c1.getName() + " ");
+			}
+			System.out.print("\n");
+		}
+	}
+
+**note:** We get all the private and public methods and c'tor which were not inherited. 

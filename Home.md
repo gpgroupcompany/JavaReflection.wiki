@@ -1,9 +1,8 @@
 # JavaReflection:
 
 ## Step 0:
-Use "Download Zip" to download the JAR file which we shall analyze in this code lab. Unarchive the ZIP file and go the folder in a terminal.
+Use [this link](https://github.com/gpgroupcompany/JavaReflection/archive/master.zip) to download ZIP of this repo. There one should find the JAR file which we shall analyze in this code lab. Unarchive the ZIP file and go the folder in a terminal.
 Run it using:
-
 
 `
 java -jar secret.jar

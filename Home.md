@@ -103,7 +103,7 @@ The following code will print the methods and the c'tors:
 	}
 	public static void enumerateCtors(Class c) {
 		System.out.println("C'tors for:  " + c.getName());
-		for (Constructor<?> m : c.getDeclaredConstructors()) {
+		for (Constructor m : c.getDeclaredConstructors()) {
 			System.out.print(m.getName());
 			for (Class c1 : m.getParameterTypes()) {
 				System.out.print(" " + c1.getName() + " ");
@@ -140,12 +140,12 @@ The rest of the code goes to the `main` method. For simplicity, put all code in 
 For example, let's use reflection to create an instance of the main class and then invoke the method `go(void)` of this instance.
 Create an instance of the main class:
 
-			Class<?> MainSecretClass = cl.loadClass("demo.secret.MainSecret");
+			Class MainSecretClass = cl.loadClass("demo.secret.MainSecret");
 			Object mainInstace = MainSecretClass.newInstance();
 
 Then we need to crate an object representing the method we wish to use:
 
-			Class[] voidClassArray = new Class<?>[0];
+			Class[] voidClassArray = new Class[0];
 			Method goMethod = MainSecretClass.getMethod("go", voidClassArray);
 
 Finally, invokation using `void` argument:
@@ -157,7 +157,7 @@ Finally, invokation using `void` argument:
 comment out the invocation of the `go`method.
 We need to create the instance and invoke the method. Create the instance using:
 
-			Class<?> class2 = cl.loadClass("demo.secret.Class2");
+			Class class2 = cl.loadClass("demo.secret.Class2");
 			Object class2Inst2 = class2.newInstance();
 
 But then, we get an exception:
@@ -168,13 +168,13 @@ This is because the default c'tor is a private method. The class might be a sing
 
 So we need to invoke the constructor directly after changing accecibility. Then invoke the unlock method:
 
-			Class<?> class2 = cl.loadClass("demo.secret.Class2");
-			Constructor<?> constructor =  class2.getDeclaredConstructor(voidClassArray);
+			Class class2 = cl.loadClass("demo.secret.Class2");
+			Constructor constructor =  class2.getDeclaredConstructor(voidClassArray);
 			//Unaccessible c'tor? probably a singleton
 			constructor.setAccessible(true);	
 			Object class2Inst = constructor.newInstance();			
-			Method unloackMethod = class2.getMethod("unlock", voidClassArray);
-			unloackMethod.invoke(class2Inst, voidObjectArray);
+			Method unlockMethod = class2.getMethod("unlock", voidClassArray);
+			unlockMethod.invoke(class2Inst, voidObjectArray);
 
 
 We get `Error - uninit class`. OK, that progress....
@@ -183,7 +183,7 @@ We get `Error - uninit class`. OK, that progress....
 comment out the invocation of the `unlock` method.
 Now we can init using the `call` method:
 
-			Class<?>[] oneStringArray = new Class<?>[1];
+			Class[] oneStringArray = new Class[1];
 			oneStringArray[0]=String.class;
 			Object[] oneStringInput = new Object[1];
 			oneStringInput[0] = new String("abc");
@@ -229,7 +229,7 @@ So create new hashed string using one of the methods from the main class:
 
 **Note**: By naming convention, `HASHED` is probably static, so we can set it using `null` as the instance.
 
-Step 10 - Break the Code!
+## Step 10 - Break the Code!
 
 Now, just invoke `call` using the input we used for the hashed string:
 

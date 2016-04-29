@@ -60,7 +60,7 @@ Now we can run it in the `main` method:
 	        List<String> names = enumerateClasses("files/secret.jar");
         }
 **Note**: We will not concentrate on proper exception handling. Just add `throws Exception` when needed.
-Next, we wish to enumerate all the methods, c'tors and fields of the classes.
+Next, we wish to enumerate all the methods, c'tors, and fields of the classes.
 
 ## Step 3: ClassLoader
 
@@ -136,7 +136,7 @@ Once we hit the breakpoint, type `where` to get the stack:
 **suspicion**: the `call` function may be used for initialization.
 
 ## Step 6 - Running the Program Using Reflection
-The rest of the code, goes to the `main` method. For simplicity, put all code in a giant `try-catch` block.
+The rest of the code goes to the `main` method. For simplicity, put all code in a giant `try-catch` block.
 For example, let's use reflection to create an instance of the main class and then invoke the method `go(void)` of this instance.
 Create an instance of the main class:
 
@@ -154,7 +154,7 @@ Finally, invokation using `void` argument:
 			goMethod.invoke(mainInstace, voidObjectArray);
 
 ## Step 7 - Run the Unlock function
-commnet out the invokation of the `go`method.
+comment out the invocation of the `go`method.
 We need to create the instance and invoke the method. Create the instance using:
 
 			Class<?> class2 = cl.loadClass("demo.secret.Class2");
@@ -180,7 +180,7 @@ So we need to invoke the constructor directly after changing accecibility. Then 
 We get `Error - uninit class`. OK, that progress....
 
 ##Step 8 - Init using Call
-commnet out the invokation of the `unlock` method.
+comment out the invocation of the `unlock` method.
 Now we can init using the `call` method:
 
 			Class<?>[] oneStringArray = new Class<?>[1];
@@ -227,10 +227,10 @@ So create new hashed string using one of the methods from the main class:
 			hasedField.setAccessible(true);
 			hasedField.set(class2Inst,result);
 
-**Note**: By naming convention, `HASHED` is probably static, so we cas set it using `null` as the instance.
+**Note**: By naming convention, `HASHED` is probably static, so we can set it using `null` as the instance.
 
 Step 10 - Break the Code!
 
-Now, just invoke unlock:
+Now, just invoke `call` using the input we used for the hashed string:
 
 			callMethod.invoke(class2Inst, oneStringInput);

@@ -26,7 +26,7 @@ In a different terminal, type:
 jdb -connect com.sun.jdi.SocketAttach:hostname=localhost,port=7777
 `
 
-**note**: You can choose any port that you'd like as long as it is free and the numbers match.
+**Note**: You can choose any port that you'd like as long as it is free and the numbers match.
 
 Use `step` and `where` to figure out the entry point of the program. 
 
@@ -87,7 +87,7 @@ Now, using the class loader we can enumerate class properties, we wish to create
 			enumerateMethods(c);
 			enumerateCtors(c);
 		}
-**note:** `c` is an object for class `class`. Got it?
+**Note:** `c` is an object for class `class`. Got it?
 
 The following code will print the methods and the c'tors:
 
@@ -112,7 +112,7 @@ The following code will print the methods and the c'tors:
 		}
 	}
 
-**note:** We get all the private and public methods and c'tors which were not inherited. 
+**Note:** We get all the private and public methods and c'tors which were not inherited. 
 
 ## Step 5 - Debug using breakpoints
 We can see what is a good place for a breakpoint by using `javap -c demo.secret.Class2` and tracking down the strings. 
@@ -133,7 +133,7 @@ Once we hit the breakpoint, type `where` to get the stack:
         [4] demo.secret.MainSecret.main (MainSecret.java:12)
 
 
-**suspicion**: the `call` function may be used for initialization.
+**Suspicion**: the `call` function may be used for initialization.
 
 ## Step 6 - Running the Program Using Reflection
 The rest of the code goes to the `main` method. For simplicity, put all code in a giant `try-catch` block.

@@ -195,7 +195,7 @@ We get:
 `Error - password incorrect`
 
 ## Step 9 - Enumerate Fields and Creating Hash
-Enumrate using a new method:
+Enumerate using a new method:
 
 	public static void enumerateFields(Class c) {
 		System.out.println("Fields for:  " + c.getName());
@@ -207,4 +207,30 @@ Enumrate using a new method:
 		}
 	}
 
-Then add it to the `for` loop and the top of the `main`
+Then add it to the `for` loop and the top of the `main`, so it looks like:
+
+		for (String name: names) {
+			Class c = cl.loadClass(name);
+			enumerateMethods(c);
+			enumerateCtors(c);
+			enumerateFields(c);
+		}
+
+
+Now, we can guess that the password is compared to `HASHED`.
+So create new hashed string using one of the methods from the main class:
+
+			Method hashMethod = MainSecretClass.getMethod("hash", oneStringArray);
+			String result = (String) hashMethod.invoke(null, oneStringInput);
+			
+			Field hasedField = class2.getDeclaredField("HASHED");
+			hasedField.setAccessible(true);
+			hasedField.set(class2Inst,result);
+
+**Note**: By naming convention, `HASHED` is probably static, so we cas set it using `null` as the instance.
+
+Step 10 - Break the Code!
+
+Now, just invoke unlock:
+
+			callMethod.invoke(class2Inst, oneStringInput);

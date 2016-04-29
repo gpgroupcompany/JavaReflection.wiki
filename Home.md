@@ -17,13 +17,13 @@ Open a terminal and go to the main folder in which the JAR file was unarchived. 
 Type:
 
 `
-java -Xdebug -Xrunjdwp:transport=dt_socket,server=y,address=4571 demo.secret.MainSecret
+java -Xdebug -Xrunjdwp:transport=dt_socket,server=y,address=7777 demo.secret.MainSecret
 `
 
 In a different terminal, type:
 
 `
-jdb -connect com.sun.jdi.SocketAttach:hostname=localhost,port=4571
+jdb -connect com.sun.jdi.SocketAttach:hostname=localhost,port=7777
 `
 
 **note**: You can choose any port that you'd like as long as it is free and the numbers match.

@@ -235,3 +235,23 @@ So create new hashed string using one of the methods from the main class:
 Now, just invoke `call` using the input we used for the hashed string:
 
 			callMethod.invoke(class2Inst, oneStringInput);
+
+
+
+
+Import:
+
+'
+
+import java.lang.reflect.Constructor;
+import java.lang.reflect.Field;
+import java.lang.reflect.Method;
+import java.net.URL;
+import java.net.URLClassLoader;
+import java.util.ArrayList;
+import java.util.Enumeration;
+import java.util.List;
+import java.util.jar.JarEntry;
+import java.util.jar.JarFile;
+
+'

@@ -1,5 +1,9 @@
 # JavaReflection:
 
+## Intro
+This is a wiki for a code lab given in GDG MichiganDevFest, April 30, 2016. It contains all the technical details for "circumventing" a password checking mechanism written in Java. Is is assumed that one has JDK installed on a machine. 
+
+
 ## Step 0: play with JAR
 Use [this link](https://github.com/gpgroupcompany/JavaReflection/archive/master.zip) to download ZIP of this repo. There, one should find the JAR file which we shall analyze in this code lab. Unarchive the ZIP file and go the folder in a terminal.
 Run it using:
@@ -237,11 +241,9 @@ Now, just invoke `call` using the input we used for the hashed string:
 			callMethod.invoke(class2Inst, oneStringInput);
 
 
+## - Misc
 
-
-Import:
-
-'
+The complete list of Imports:
 
     import java.lang.reflect.Constructor;
     import java.lang.reflect.Field;
@@ -253,5 +255,3 @@ Import:
     import java.util.List;
     import java.util.jar.JarEntry;
     import java.util.jar.JarFile;
-
-'

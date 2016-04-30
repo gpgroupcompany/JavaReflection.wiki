@@ -60,6 +60,7 @@ Now we can run it in the `main` method:
 	        List<String> names = enumerateClasses("files/secret.jar");
         }
 **Note**: We will not concentrate on proper exception handling. Just add `throws Exception` when needed.
+
 Next, we wish to enumerate all the methods, c'tors, and fields of the classes.
 
 ## Step 3: ClassLoader
